@@ -1,12 +1,13 @@
 {
   "profile": {
-    "name": "Archer Yu",
-    "title": "后端开发工程师 | 平台后端 / 批量链路 / AI Native",
-    "tagline": "平台后端 · 高数据量批量链路 · AI Native 研发工作流",
-    "bio": "从事平台后端开发，关注高数据量业务受理、批量执行、日志查询、可观测和 Agent 落地。工作之外持续沉淀 AI 辅助研发方法论，将项目级知识库、工程规则、Review 工作流和自动化工具链纳入日常交付。",
+    "name": "Peng Yu（于鹏）",
+    "title": "模型记忆 / Agent 记忆 · LLM 评测与 RL",
+    "tagline": "记忆 Bench · 记忆插件 · 长程记忆 · 数据与 RL 管线",
+    "bio": "当前在 MemTensor 大模型中心做 AI R&D，关注模型记忆、Agent 记忆、记忆 Bench、记忆插件与长程记忆，以及 LLM 评测、RL 环境、数据与 RL 管线。此前在腾讯 IEG 做平台后端，覆盖高并发受理平台、批量链路、可观测与 TLOG Agent。",
     "contact": {
       "github": "https://github.com/yupeng0512",
-      "email": "yp13775738821@gmail.com"
+      "x": "https://x.com/ypng286142",
+      "huggingface": "https://huggingface.co/go0java0512"
     }
   },
   "projects": [
@@ -374,16 +375,37 @@
   ],
   "career": [
     {
+      "company": "MemTensor",
+      "department": "大模型中心",
+      "role": "AI R&D",
+      "period": "2026.08 – 至今",
+      "description": "从事大模型研发，工作集中在 LLM 评测、RL 环境、数据与 RL 管线，以及模型记忆和 Agent 记忆。",
+      "highlights": [
+        "参与 LLM 评测、RL 环境，以及数据与 RL 管线",
+        "关注模型记忆、Agent 记忆、记忆 Bench、记忆插件与长程记忆"
+      ],
+      "links": [
+        {
+          "label": "MemT-1.0 论文",
+          "href": "https://huggingface.co/papers/2610.26825"
+        },
+        {
+          "label": "MemT-1.0 代码",
+          "href": "https://github.com/MemTensor/MemT-1.0"
+        }
+      ]
+    },
+    {
       "company": "腾讯",
       "department": "IEG 互娱事业群 · 技术运营部",
       "role": "后端开发工程师",
-      "period": "2024.05 - 至今",
-      "description": "从实习转正至正式后端开发，参与 IEG 业务受理平台建设，支撑游戏运营、客服和玩家问题排查相关场景。",
+      "period": "2024.05 – 2026.08",
+      "description": "参与 IEG 业务受理平台后端。对外可述的工作集中在高并发平台与批量链路、可观测，以及 TLOG Agent。",
       "highlights": [
-        "参与批量执行链路和 V3 长流程架构改造，链路压测稳定 QPS 从 100 提升至 2000",
-        "负责批量安全校验性能治理，百万级安全校验阶段耗时从 10min 降至 1min",
-        "建设 TLOG 查询支撑能力，通过配置预热、定时刷新和专用 Redis 缓存支撑约 1000 QPS 查询场景",
-        "参与可观测和 Agent 落地探索，补齐核心链路埋点并探索自然语言查询、候选召回和确认执行能力"
+        "参与高并发业务受理平台与批量执行链路，链路压测稳定 QPS 从 100 提升至 2000",
+        "参与批量安全校验性能治理，百万级安全校验阶段耗时从 10min 降至 1min",
+        "参与可观测建设，补齐关键链路埋点",
+        "建设 TLOG Agent 查询支撑，通过配置预热、定时刷新和专用 Redis 缓存支撑约 1000 QPS 查询"
       ]
     },
     {

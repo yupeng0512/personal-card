@@ -10,7 +10,7 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://yupeng0512.github.io');
-const { title, description = '后端开发工程师的个人主页，聚焦平台后端、批量链路和 AI 工程化实践。', ogImage = '/og-image.png' } = Astro.props;
+const { title, description = 'Peng Yu（于鹏）的个人主页：模型记忆、Agent 记忆、记忆 Bench 与记忆插件，以及 LLM 评测、RL 环境和数据与 RL 管线。', ogImage = '/og-image.png' } = Astro.props;
 const ogImageURL = new URL(ogImage, canonicalURL.origin).href;
 ---
 
@@ -20,7 +20,7 @@ const ogImageURL = new URL(ogImage, canonicalURL.origin).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
     <meta name="description" content={description} />
-    <meta name="author" content="Archer Yu" />
+    <meta name="author" content="Peng Yu（于鹏）" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL.href} />
 
@@ -33,7 +33,7 @@ const ogImageURL = new URL(ogImage, canonicalURL.origin).href;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:site_name" content="Archer Yu - Portfolio" />
+    <meta property="og:site_name" content="Peng Yu（于鹏）" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

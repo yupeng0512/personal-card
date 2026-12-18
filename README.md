@@ -1,12 +1,13 @@
 # Personal Card
 
-个人主页与作品集，定位为后端开发工程师的公开展示面，聚焦平台后端、批量链路、AI 工程化、公开项目和工程知识库。
+个人主页，Peng Yu（于鹏）。当前技术定位是模型记忆、Agent 记忆、记忆 Bench、记忆插件与长程记忆，以及 LLM 评测、RL 环境、数据与 RL 管线。此前在腾讯 IEG 做平台后端。
 
 线上地址：[yupeng0512.github.io](https://yupeng0512.github.io)
 
 ## What It Shows
 
-- 工作主线：平台后端、高数据量批量链路、TLOG 查询、可观测和 Agent 落地
+- 当前主线：模型记忆、Agent 记忆、记忆 Bench、记忆插件、长程记忆，以及 LLM 评测、RL 环境、数据与 RL 管线
+- 工程背景：腾讯 IEG 高并发平台与批量链路、可观测、TLOG Agent
 - AI Native 研发资产：项目级知识库、Skills / Rules、Review 检查清单、自动化工作流
 - 公开项目矩阵：信息监控、多平台发布、视频矩阵、GitHub 趋势监控、个人知识库
 - 工程证据链：项目介绍、技术栈、价值叙事、亮点和学习笔记
