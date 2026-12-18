@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import SiteCounts from '../../components/SiteCounts.astro';
 import overrides from '../../data/overrides.json';
 import { getAllProjects, getProjectsByCategory } from '../../lib/projects';
+import { getSiteStats } from '../../lib/site-stats';
 
 const categories = overrides.categories as Record<string, { label: string }>;
 const projects = getAllProjects();
+const { productionCount } = getSiteStats();
 const projectsByCategory = getProjectsByCategory(projects);
 
 const sortedCategories = Object.entries(projectsByCategory)
@@ -15,14 +18,17 @@ const sortedCategories = Object.entries(projectsByCategory)
 const uncategorized = projectsByCategory['uncategorized'] || [];
 ---
 
-<BaseLayout title="项目列表 - Archer Yu" description="公开项目、自动化系统和 AI 工程化实践一览">
+<BaseLayout title="项目列表 - Peng Yu（于鹏）" description="公开项目、自动化系统和 AI 工程化实践一览">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
     <h1 class="text-4xl font-bold mb-2">
       <span class="gradient-text">全部项目</span>
     </h1>
-    <p class="text-surface-500 dark:text-surface-400 mb-10">
-      共 {projects.length} 个项目，{projects.filter(p => p.status === 'production').length} 个可运行项目。核心项目已优先排序，便于快速了解主线能力。
-    </p>
+    <div class="mb-10 space-y-2">
+      <SiteCounts />
+      <p class="text-surface-500 dark:text-surface-400">
+        共 {projects.length} 个公开项目，{productionCount} 个可运行项目。
+      </p>
+    </div>
 
     {sortedCategories.map(([cat, catProjects]) => {
       const catMeta = categories[cat];

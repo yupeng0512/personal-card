@@ -1,12 +1,13 @@
 {
   "profile": {
-    "name": "Archer Yu",
-    "title": "后端开发工程师 | 平台后端 / 批量链路 / AI Native",
-    "tagline": "平台后端 · 高数据量批量链路 · AI Native 研发工作流",
-    "bio": "从事平台后端开发，关注高数据量业务受理、批量执行、日志查询、可观测和 Agent 落地。工作之外持续沉淀 AI 辅助研发方法论，将项目级知识库、工程规则、Review 工作流和自动化工具链纳入日常交付。",
+    "name": "Peng Yu（于鹏）",
+    "title": "模型记忆 / Agent 记忆 · LLM 评测与 RL",
+    "tagline": "记忆 Bench · 记忆插件 · 长程记忆 · 数据与 RL 管线",
+    "bio": "当前在 MemTensor 大模型中心做 AI R&D，关注模型记忆、Agent 记忆、记忆 Bench、记忆插件与长程记忆，以及 LLM 评测、RL 环境、数据与 RL 管线。此前在腾讯 IEG 做平台后端，覆盖高并发受理平台、批量链路、可观测与 TLOG Agent。",
     "contact": {
       "github": "https://github.com/yupeng0512",
-      "email": "yp13775738821@gmail.com"
+      "x": "https://x.com/ypng286142",
+      "huggingface": "https://huggingface.co/go0java0512"
     }
   },
   "projects": [
@@ -28,6 +29,7 @@
     },
     {
       "slug": "infohunter-client",
+      "hidden": true,
       "name": "InfoHunter Client",
       "description": "InfoHunter 双端客户端 Monorepo，包含 React Native + Expo 移动端和 React + Vite Web 管理端。",
       "category": "info-monitoring",
@@ -36,6 +38,7 @@
     },
     {
       "slug": "TrendRadar",
+      "hidden": true,
       "name": "TrendRadar",
       "description": "全网热点聚合与智能推送系统 v6.0，支持 11+ 平台热点监控、AI 分析和多渠道推送。",
       "category": "info-monitoring",
@@ -51,6 +54,7 @@
     },
     {
       "slug": "truthsocial-trump-monitor",
+      "hidden": true,
       "name": "TruthSocial Monitor",
       "description": "Trump Truth Social 监控系统，AI 驱动的宏观分析与投资洞察，支持实时推送、日报和周报。",
       "category": "info-monitoring",
@@ -85,6 +89,8 @@
       "description": "数字分身记忆系统，基于 Graphiti 知识图谱的智能记忆管理平台。",
       "category": "knowledge",
       "status": "production",
+      "featured": true,
+      "featuredOrder": 5,
       "techStack": ["Python", "Graphiti", "Neo4j", "PostgreSQL", "Docker"],
       "highlights": ["基于 Graphiti 知识图谱", "时序实体关系自动提取", "Joplin 笔记集成"]
     },
@@ -117,11 +123,12 @@
       "valueStory": {
         "problem": "GitHub 仓库列表无法解释项目之间的关系，也难以呈现个人工程方法论。",
         "solution": "把项目、Agent、笔记和工程资产结构化成可浏览的个人主页。",
-        "result": "让公开作品从零散仓库变成完整的候选人展示面。"
+        "result": "让公开作品从零散仓库变成可以按主线阅读的个人主页。"
       }
     },
     {
       "slug": "agentstudio-study",
+      "hidden": true,
       "name": "AgentStudio",
       "description": "本地 AI Agent 工作平台，基于 Claude Agent SDK，包含 React 前端和 Node.js 后端。",
       "category": "ai-agent",
@@ -130,6 +137,7 @@
     },
     {
       "slug": "next-ai-draw-io",
+      "hidden": true,
       "name": "Next AI Draw.io",
       "description": "AI 驱动的图表创建工具，集成 draw.io 编辑器，支持多 AI 提供商和 MCP Server。",
       "category": "tooling",
@@ -139,6 +147,7 @@
     },
     {
       "slug": "mcp_excalidraw",
+      "hidden": true,
       "name": "MCP Excalidraw",
       "description": "AI 驱动的实时图表绘制系统，通过 MCP 协议让 AI 直接操作 Excalidraw。",
       "category": "tooling",
@@ -148,6 +157,7 @@
     },
     {
       "slug": "pinme-mcp",
+      "hidden": true,
       "name": "PinMe MCP",
       "description": "通过 AI Agent 将静态文件部署到 IPFS 的 MCP 服务。",
       "category": "tooling",
@@ -157,6 +167,7 @@
     },
     {
       "slug": "Quantify-Binance-Test",
+      "hidden": true,
       "name": "Quantify Trading",
       "description": "量化交易测试项目，基于 Binance 交易所 API。",
       "category": "trading",
@@ -165,6 +176,7 @@
     },
     {
       "slug": "trading-learning",
+      "hidden": true,
       "name": "Trading Learning",
       "description": "量化交易学习项目，包含策略研究和回测代码。",
       "category": "trading",
@@ -173,6 +185,7 @@
     },
     {
       "slug": "qinyuanqiao-miniprogram",
+      "hidden": true,
       "name": "亲缘桥小程序",
       "description": "面向中老年父母群体的相亲微信小程序，支持双角色账号、智能推荐和微信支付。",
       "category": "product",
@@ -181,6 +194,7 @@
     },
     {
       "slug": "fantasy-shooter",
+      "hidden": true,
       "name": "Fantasy Shooter",
       "description": "基于 Phaser 游戏引擎的幻想射击游戏。",
       "category": "game",
@@ -189,6 +203,7 @@
     },
     {
       "slug": "saas-landing",
+      "hidden": true,
       "name": "SaaS Landing Page",
       "description": "现代 SaaS 落地页模板，包含完整的产品展示组件。",
       "category": "tooling",
@@ -197,6 +212,7 @@
     },
     {
       "slug": "slidev-remotion-lab",
+      "hidden": true,
       "name": "Slidev + Remotion Lab",
       "description": "用代码写 PPT 和视频的实验室，Slidev 做演示文稿 + Remotion 做编程视频。",
       "category": "tooling",
@@ -205,6 +221,7 @@
     },
     {
       "slug": "mcp-gateway",
+      "hidden": true,
       "name": "MCP Gateway",
       "description": "MCP 网关服务，统一管理多个 MCP Server 的路由和认证。",
       "category": "tooling",
@@ -214,6 +231,7 @@
     },
     {
       "slug": "agents",
+      "hidden": true,
       "name": "Agent Prompts Library",
       "description": "22 个 AI Agent 提示词和资源库，覆盖代码审查、市场分析、OKR 管理等多个场景。",
       "category": "ai-agent",
@@ -222,6 +240,7 @@
     },
     {
       "slug": "alpha-radar",
+      "hidden": true,
       "name": "AlphaRadar",
       "description": "Multi-Agent 投研系统，通过宏观指标、基本面、情绪面、技术面四维分析，生成带置信度评分的投资洞察。",
       "category": "trading",
@@ -252,11 +271,12 @@
     },
     {
       "slug": "ai-video-matrix",
+      "hidden": true,
       "name": "AI Video Matrix",
       "description": "AI 视频矩阵运营自动化管线，覆盖内容规划、视频生成、素材变体、队列调度和多账号发布。",
       "category": "tooling",
       "status": "production",
-      "featured": true,
+      "featured": false,
       "featuredOrder": 5,
       "techStack": ["Python", "Redis", "PostgreSQL", "FFmpeg", "Playwright", "Docker"],
       "highlights": ["n8n 编排到发布 Worker 的异步管线", "FFmpeg 素材变体与多账号任务路由", "Redis Queue + 状态库管理发布任务"],
@@ -268,6 +288,7 @@
     },
     {
       "slug": "voice-agui-client",
+      "hidden": true,
       "name": "Voice-AGUI",
       "description": "多 Agent 语音协作会议室原型，通过语音播报和实时通信探索多个 AI Agent 的协作方式。",
       "category": "ai-agent",
@@ -282,6 +303,7 @@
     },
     {
       "slug": "cursor-skills",
+      "hidden": true,
       "name": "Cursor Skills",
       "description": "个人 Cursor Agent Skills 集合，涵盖文章精读、项目复盘、分享写作等 14+ 个 AI 工作流技能。",
       "category": "ai-agent",
@@ -290,6 +312,7 @@
     },
     {
       "slug": "ai-agents-prompts",
+      "hidden": true,
       "name": "AI Agents Prompts",
       "description": "专业领域 AI Agent 提示词模板集合，覆盖代码审查、市场分析、投研报告等场景。",
       "category": "ai-agent",
@@ -298,6 +321,7 @@
     },
     {
       "slug": "stagehand-lab",
+      "hidden": true,
       "name": "Stagehand Lab",
       "description": "基于 Stagehand 的浏览器自动化实验，探索 AI 驱动的 Web 自动化最佳实践。",
       "category": "tooling",
@@ -306,6 +330,7 @@
     },
     {
       "slug": "openclaw-playbook",
+      "hidden": true,
       "name": "OpenClaw Playbook",
       "description": "OpenClaw AI Agent 框架高价值使用场景与商业化落地方案手册，基于社区讨论和 Skill 生态调研，覆盖 12 大场景分类与优先级矩阵。",
       "category": "ai-agent",
@@ -320,6 +345,7 @@
     },
     {
       "slug": "ai-landing-research",
+      "hidden": true,
       "name": "AI Landing Research",
       "description": "AI 商业化落地垂直领域调研库，持续追踪客服、销售、视频生成、短剧等方向，输出标准化八段式调研报告。",
       "category": "knowledge",
@@ -334,6 +360,7 @@
     },
     {
       "slug": "ops-dashboard",
+      "hidden": true,
       "name": "Ops Dashboard",
       "description": "轻量级统一运维告警面板，收敛所有 Docker 项目中需要人工介入的事件。Push 优先 + Pull 兜底架构。",
       "category": "tooling",
@@ -348,12 +375,45 @@
     },
     {
       "slug": "archerpyu-pages-mcp",
+      "hidden": true,
       "name": "Pages MCP",
       "description": "自托管 MCP 方案，让 AI 助手直接部署和管理静态网站，开箱即用。",
       "category": "tooling",
       "status": "production",
       "techStack": ["Node.js", "MCP SDK", "Express.js"],
       "hasMCP": true
+    },
+    {
+      "slug": "follow-builders-intel",
+      "hidden": true
+    },
+    {
+      "slug": "learning-notes",
+      "hidden": true
+    },
+    {
+      "slug": "market-radar-automation",
+      "hidden": true
+    },
+    {
+      "slug": "pine-quant-lab",
+      "hidden": true
+    },
+    {
+      "slug": "trade-radar",
+      "hidden": true
+    },
+    {
+      "slug": "trading-system",
+      "hidden": true
+    },
+    {
+      "slug": "wechat-moments-ops",
+      "hidden": true
+    },
+    {
+      "slug": "yinglit-ev",
+      "hidden": true
     }
   ],
   "categories": {
@@ -374,16 +434,37 @@
   ],
   "career": [
     {
+      "company": "MemTensor",
+      "department": "大模型中心",
+      "role": "AI R&D",
+      "period": "2026.08 – 至今",
+      "description": "从事大模型研发，工作集中在 LLM 评测、RL 环境、数据与 RL 管线，以及模型记忆和 Agent 记忆。",
+      "highlights": [
+        "参与 LLM 评测、RL 环境，以及数据与 RL 管线",
+        "关注模型记忆、Agent 记忆、记忆 Bench、记忆插件与长程记忆"
+      ],
+      "links": [
+        {
+          "label": "MemT-1.0 论文",
+          "href": "https://huggingface.co/papers/2610.26825"
+        },
+        {
+          "label": "MemT-1.0 代码",
+          "href": "https://github.com/MemTensor/MemT-1.0"
+        }
+      ]
+    },
+    {
       "company": "腾讯",
       "department": "IEG 互娱事业群 · 技术运营部",
       "role": "后端开发工程师",
-      "period": "2024.05 - 至今",
-      "description": "从实习转正至正式后端开发，参与 IEG 业务受理平台建设，支撑游戏运营、客服和玩家问题排查相关场景。",
+      "period": "2024.05 – 2026.08",
+      "description": "参与 IEG 业务受理平台后端。对外可述的工作集中在高并发平台与批量链路、可观测，以及 TLOG Agent。",
       "highlights": [
-        "参与批量执行链路和 V3 长流程架构改造，链路压测稳定 QPS 从 100 提升至 2000",
-        "负责批量安全校验性能治理，百万级安全校验阶段耗时从 10min 降至 1min",
-        "建设 TLOG 查询支撑能力，通过配置预热、定时刷新和专用 Redis 缓存支撑约 1000 QPS 查询场景",
-        "参与可观测和 Agent 落地探索，补齐核心链路埋点并探索自然语言查询、候选召回和确认执行能力"
+        "参与高并发业务受理平台与批量执行链路的性能治理",
+        "参与批量安全校验的性能治理",
+        "参与可观测建设，补齐关键链路埋点",
+        "建设 TLOG Agent 查询支撑，包含配置预热、定时刷新和缓存"
       ]
     },
     {
@@ -391,11 +472,11 @@
       "department": "效率工程部",
       "role": "服务器开发实习生",
       "period": "2023.10 - 2024.05",
-      "description": "为用户增长、财务、运维等部门提供信息化平台和内部提效工具。",
+      "description": "为业务部门提供信息化平台和流程工具。",
       "highlights": [
-        "主导资产盘点系统自研，盘点周期从 4 小时缩短至 1 小时，效率提升 4 倍",
-        "主导礼物领取系统研发，流程结束时间从 10h 降至 2h，效率提升 5 倍",
-        "参与中台定时微服务建设，收拢各业务线定时任务的维护与监控"
+        "主导内部盘点流程的信息化",
+        "主导内部领取流程的信息化",
+        "参与定时任务服务建设，收拢多条业务线的任务维护与监控"
       ]
     },
     {
@@ -405,8 +486,8 @@
       "period": "2023.06 - 2023.09",
       "description": "维护和迭代百度智能云平台，提供数据库层面的支持和优化服务。",
       "highlights": [
-        "参与 BAF 异步任务处理框架研发，应对大量多阶段任务处理场景",
-        "参与集团云 Redis 大 Key / 热 Key、DRDS 慢 SQL 治理，支撑数据库问题排查与优化"
+        "参与异步任务处理框架研发，应对大量多阶段任务处理场景",
+        "参与 Redis 大 Key / 热 Key 与慢 SQL 治理，支撑数据库问题排查与优化"
       ]
     }
   ]

@@ -6,7 +6,6 @@ import {
   formatNoteDate,
   getAllNotes,
   getCategoryLabel,
-  getNoteSourceUrl,
   getNoteUrl,
   getRenderableNoteContent,
   getSubcategoryLabel,
@@ -38,7 +37,7 @@ const headings = ((rendered?.metadata?.headings || []) as MarkdownHeading[])
   .filter(heading => heading.depth >= 2 && heading.depth <= 3);
 ---
 
-<BaseLayout title={`${note.title} - Archer Yu`} description={note.summary || note.title}>
+<BaseLayout title={`${note.title} - Peng Yu（于鹏）`} description={note.summary || note.title}>
   <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,48rem)_16rem] xl:grid-cols-[minmax(0,48rem)_18rem]">
     <article class="min-w-0 max-w-3xl">
       <a href="/blog" class="mb-8 -ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-surface-500 transition-colors hover:bg-surface-50 hover:text-primary-600 dark:text-surface-400 dark:hover:bg-surface-900 dark:hover:text-primary-400">
@@ -100,18 +99,8 @@ const headings = ((rendered?.metadata?.headings || []) as MarkdownHeading[])
       )}
 
       <footer class="mt-12 border-t border-surface-200 pt-6 dark:border-surface-800">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <a
-            href={getNoteSourceUrl(note)}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-primary-600 hover:bg-primary-50 hover:text-primary-700 dark:text-primary-400 dark:hover:bg-surface-900"
-          >
-            查看 Markdown 源文件
-          </a>
-          <div class="text-sm text-surface-400 dark:text-surface-500">
-            {formatNoteDate(note.date)}
-          </div>
+        <div class="text-sm text-surface-400 dark:text-surface-500">
+          {formatNoteDate(note.date)}
         </div>
 
         <nav class="mt-8 grid gap-3 sm:grid-cols-2">

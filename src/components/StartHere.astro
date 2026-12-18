@@ -1,26 +1,25 @@
 ---
 const routes = [
   {
-    label: 'Recruiter',
-    title: '快速看候选人主线',
-    description: '职业经历、核心方向和可展开的项目证据，适合先判断匹配度。',
-    href: '/about',
-    action: '查看经历',
+    label: 'Memory',
+    title: '模型记忆与 Agent 记忆',
+    description: '长程记忆、记忆 Bench 和记忆插件。从研究页看当前方向，适合从 X、GitHub 或 Hugging Face 进来的读者。',
+    href: '/research',
+    action: '查看研究',
   },
   {
     label: 'Engineer',
-    title: '看系统设计与项目实现',
-    description: '从精选项目进入完整项目矩阵，关注架构、链路、技术栈和可运行性。',
+    title: '评测、RL 环境与数据管线',
+    description: 'LLM 评测、RL 环境、数据与 RL 管线，以及仍可打开的公开工程项目。',
     href: '/projects',
     action: '查看项目',
   },
   {
-    label: 'AI Builder',
-    title: '看 AI Native 工作流',
-    description: '项目级知识库、Review 规则、Skills 和自动化系统如何进入研发流程。',
-    href: 'https://github.com/yupeng0512/engineering-playbook',
-    action: '查看 Playbook',
-    external: true,
+    label: 'Notes',
+    title: '阅读与工程笔记',
+    description: '按时间归档的学习记录，涵盖 Agent、记忆和工程实践。',
+    href: '/blog',
+    action: '查看笔记',
   },
 ];
 ---
@@ -28,9 +27,9 @@ const routes = [
 <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
   <div class="mb-8">
     <p class="mb-2 text-sm font-semibold text-primary-600 dark:text-primary-400">Start Here</p>
-    <h2 class="text-3xl font-bold text-surface-900 dark:text-white">按访问目的进入</h2>
+    <h2 class="text-3xl font-bold text-surface-900 dark:text-white">从当前工作进入</h2>
     <p class="mt-3 max-w-2xl text-surface-500 dark:text-surface-400">
-      首页只保留最能证明主线的入口，完整项目和学习资产放到二级页面，避免信息堆叠。
+      先看记忆、评测和 RL 管线，再按需要进入公开项目或笔记。
     </p>
   </div>
 

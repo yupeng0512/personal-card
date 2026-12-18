@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllNotes, getNoteUrl, type Note } from '../lib/notes';
+
+const groups: { title: string; description: string; slugs: string[] }[] = [
+  {
+    title: '模型记忆 / Agent 记忆',
+    description: '长程记忆、记忆 Bench、记忆插件，以及 Agent harness 里的记忆设计。',
+    slugs: [
+      'agent-harness-memory-design-survey',
+      'memos-ai-memory-operating-system',
+      'claude-mem-analysis',
+      'memvid-ai-memory',
+      'agentic-memory-unified-ltm-stm',
+      'mempalace-harness-engineering-ai-team-memory',
+      'tencentdb-agent-memory-context-offload-mermaid-canvas',
+    ],
+  },
+  {
+    title: 'LLM 评测',
+    description: '评测体系、可观测和基准，用来判断改动是否真的变好。',
+    slugs: [
+      'agent-evaluation-system-badcase-rca-feedback-loop',
+      'opik-llm-observability-evaluation-platform',
+      'promptfoo-llm-evals-red-teaming',
+      'anthropic-agent-evals',
+      'ai-agent-eval-guide',
+      'skillsbench-benchmarking-agent-skills',
+      'octocodingbench-process-evaluation',
+    ],
+  },
+  {
+    title: 'RL 环境 / 数据与 RL 管线',
+    description: '强化学习环境、数据与训练管线，以及长程 Agent 的执行协议。',
+    slugs: [
+      'deli-autoresearch-skill-long-horizon-agent-protocol',
+    ],
+  },
+];
+
+const notesBySlug = new Map(getAllNotes().map(note => [note.slug, note]));
+const sections = groups.map(group => ({
+  ...group,
+  notes: group.slugs
+    .map(slug => notesBySlug.get(slug))
+    .filter((note): note is Note => Boolean(note)),
+}));
+---
+
+<BaseLayout
+  title="研究 - Peng Yu（于鹏）"
+  description="Peng Yu（于鹏）的研究方向：模型记忆、Agent 记忆、记忆 Bench、记忆插件、长程记忆，以及 LLM 评测、RL 环境、数据与 RL 管线。"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <header class="mb-12">
+      <p class="mb-3 text-sm font-semibold text-primary-600 dark:text-primary-400">Research</p>
+      <h1 class="text-4xl font-bold mb-4">
+        <span class="gradient-text">研究</span>
+      </h1>
+      <div class="space-y-4 text-lg leading-relaxed text-surface-600 dark:text-surface-400">
+        <p>
+          当前工作在 MemTensor 大模型中心，集中在模型记忆、Agent 记忆、记忆 Bench、记忆插件和长程记忆，以及 LLM 评测、RL 环境、数据与 RL 管线。
+        </p>
+        <p>
+          公开论文 MemT-1.0 的共同作者之一。
+          <a href="https://huggingface.co/papers/2610.26825" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline dark:text-primary-400">论文</a>
+          <a href="https://github.com/MemTensor/MemT-1.0" target="_blank" rel="noopener noreferrer" class="ml-3 text-primary-600 hover:underline dark:text-primary-400">代码</a>
+        </p>
+      </div>
+    </header>
+
+    <div class="space-y-12">
+      {sections.map(section => (
+        <section>
+          <h2 class="text-2xl font-bold text-surface-900 dark:text-white">{section.title}</h2>
+          <p class="mt-2 mb-5 text-sm leading-relaxed text-surface-500 dark:text-surface-400">{section.description}</p>
+          <div class="divide-y divide-surface-200 dark:divide-surface-800">
+            {section.notes.map(note => (
+              <a href={getNoteUrl(note)} class="group block py-4">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="text-base font-medium text-surface-800 group-hover:text-primary-600 dark:text-surface-200 dark:group-hover:text-primary-400">
+                    {note.title}
+                  </h3>
+                  <time class="shrink-0 font-mono text-xs text-surface-400">{note.date}</time>
+                </div>
+                {note.summary && (
+                  <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-surface-500 dark:text-surface-400">{note.summary}</p>
+                )}
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

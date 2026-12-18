@@ -5,10 +5,36 @@ const currentYear = new Date().getFullYear();
 <footer class="border-t border-surface-200 dark:border-surface-800 mt-24">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-surface-500 dark:text-surface-400">
-        &copy; {currentYear} Archer Yu. Built with Astro + React Islands.
-      </p>
+      <div class="flex flex-col items-center gap-2 sm:items-start">
+        <p class="text-sm text-surface-500 dark:text-surface-400">
+          &copy; {currentYear} Peng Yu（于鹏）. Built with Astro + React Islands.
+        </p>
+        <a
+          href="/legacy-blog.html"
+          class="inline-flex h-11 items-center text-xs text-surface-400 transition-colors hover:text-surface-600 dark:text-surface-500 dark:hover:text-surface-300"
+        >
+          历史归档 / 旧博客
+        </a>
+      </div>
       <div class="flex items-center gap-4">
+        <a
+          href="https://x.com/ypng286142"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-11 items-center rounded-lg px-2 text-sm font-medium text-surface-500 transition-colors hover:bg-surface-100 hover:text-surface-800 dark:hover:bg-surface-800 dark:hover:text-surface-200"
+          aria-label="X"
+        >
+          X
+        </a>
+        <a
+          href="https://huggingface.co/go0java0512"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-11 items-center rounded-lg px-2 text-sm font-medium text-surface-500 transition-colors hover:bg-surface-100 hover:text-surface-800 dark:hover:bg-surface-800 dark:hover:text-surface-200"
+          aria-label="Hugging Face"
+        >
+          Hugging Face
+        </a>
         <a
           href="https://github.com/yupeng0512"
           target="_blank"

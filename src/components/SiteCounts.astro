@@ -1,0 +1,9 @@
+---
+import { getSiteStats } from '../lib/site-stats';
+
+const { projectCount, productionCount, notesCount, skillsCount } = getSiteStats();
+---
+
+<p class="text-sm text-surface-500 dark:text-surface-400">
+  {projectCount} 个公开项目 · {productionCount} 个可运行 · {notesCount} 篇笔记 · {skillsCount} 个 Skills
+</p>

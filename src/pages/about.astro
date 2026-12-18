@@ -1,15 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteCounts from '../components/SiteCounts.astro';
 import overrides from '../data/overrides.json';
-import workspaceData from '../data/workspace-data.json';
-import notesData from '../data/notes-data.json';
+import { getSiteStats } from '../lib/site-stats';
 
 const { profile, career } = overrides as any;
-const { stats } = workspaceData;
-const totalNotes = (notesData as any).stats?.totalNotes ?? stats.totalNotes;
+const { notesCount } = getSiteStats();
 ---
 
-<BaseLayout title="关于 - Archer Yu" description="个人简介与职业经历">
+<BaseLayout title="关于 - Peng Yu（于鹏）" description="Peng Yu（于鹏）的技术方向、当前工作与职业经历。">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
 
     <!-- 叙事式个人简介 -->
@@ -19,24 +18,13 @@ const totalNotes = (notesData as any).stats?.totalNotes ?? stats.totalNotes;
       </h1>
       <div class="space-y-4 text-lg text-surface-600 dark:text-surface-400 leading-relaxed">
         <p>
-          我是 <strong class="text-surface-900 dark:text-white">{profile.name}</strong>，一个相信
-          <strong class="text-surface-900 dark:text-white">「AI 能力需要被工程化」</strong>的后端开发者。
+          我是 <strong class="text-surface-900 dark:text-white">{profile.name}</strong>。当前在 MemTensor 大模型中心做 AI R&amp;D，关注模型记忆、Agent 记忆、记忆 Bench、记忆插件和长程记忆，以及 LLM 评测、RL 环境、数据与 RL 管线。
         </p>
         <p>
-          从百度智能云的数据库治理，到微派网络的效率工程，再到腾讯 IEG 的游戏运营平台，
-          我始终在做同一件事：<em class="text-surface-800 dark:text-surface-200">用工程手段把复杂的流程变清晰，
-          让技术真正为业务创造杠杆效应。</em>
+          在此之前，我在百度智能云做数据库治理，在微派网络做效率工程，在腾讯 IEG 做游戏运营平台后端。腾讯阶段对外可述的工程工作，主要是高并发受理平台、批量链路、可观测和 TLOG Agent。
         </p>
         <p>
-          工作中，我参与 IEG 业务受理平台后端建设，覆盖批量执行、安全校验、TLOG 查询、可观测和 Agent 落地探索等方向。
-          工作之余，我构建了 {stats.totalProjects} 个个人项目，覆盖 AI Agent、信息监控、自动化工具和知识管理等方向，
-          其中 {stats.productionProjects} 个具备可运行或可部署形态。
-        </p>
-        <p>
-          驱动我的不是技术标签本身，而是一个更具体的问题：<em class="text-surface-800 dark:text-surface-200">如何让 AI 能力进入真实研发和业务链路，
-          并且可控、可复用、可验证？</em> 我的答案是工程化：把 AI 能力拆解为知识库、规则、工具调用、确认执行和验收闭环。
-          截至目前，我保持着 <a href="/blog" class="text-primary-600 dark:text-primary-400 hover:underline">持续学习</a> 的习惯，
-          写了 {totalNotes} 篇精读笔记，涵盖 AI Agent 架构、MCP 协议、Prompt 工程等前沿领域。
+          学习笔记仍按时间归档。公开项目页只保留和这条主线相关的工程记录。
         </p>
       </div>
     </section>
@@ -71,6 +59,21 @@ const totalNotes = (notesData as any).stats?.totalNotes ?? stats.totalNotes;
                     </li>
                   ))}
                 </ul>
+                {job.links?.length > 0 && (
+                  <p class="mt-3 text-sm leading-relaxed text-surface-500 dark:text-surface-400">
+                    公开论文 MemT-1.0 的共同作者之一。
+                    {job.links.map((link: { label: string; href: string }) => (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ml-2 text-primary-600 hover:underline dark:text-primary-400"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -85,23 +88,7 @@ const totalNotes = (notesData as any).stats?.totalNotes ?? stats.totalNotes;
         结构化、可检索、跨项目复用的工程经验知识库。新项目 60-70% 技术决策来自历史沉淀。
       </p>
 
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div class="glass rounded-lg p-5 text-center">
-          <div class="text-3xl font-bold text-surface-700 dark:text-white">{stats.totalExperienceArchives}</div>
-          <div class="text-sm text-surface-500 dark:text-surface-400 mt-1">经验档案</div>
-          <p class="text-xs text-surface-400 dark:text-surface-500 mt-2">InfoHunter、TrendRadar、Digital Twin 等完整项目复盘</p>
-        </div>
-        <div class="glass rounded-lg p-5 text-center">
-          <div class="text-3xl font-bold text-surface-700 dark:text-white">{stats.totalPatterns}</div>
-          <div class="text-sm text-surface-500 dark:text-surface-400 mt-1">可复用 Pattern</div>
-          <p class="text-xs text-surface-400 dark:text-surface-500 mt-2">动态配置串联、LLM JSON 清洗、MCP Server 开发等</p>
-        </div>
-        <div class="glass rounded-lg p-5 text-center">
-          <div class="text-3xl font-bold text-surface-700 dark:text-white">{stats.totalSkills}</div>
-          <div class="text-sm text-surface-500 dark:text-surface-400 mt-1">Skills</div>
-          <p class="text-xs text-surface-400 dark:text-surface-500 mt-2">AI 工作流、TDD 测试、投研报告、系统调试等</p>
-        </div>
-      </div>
+      <SiteCounts />
     </section>
 
     <!-- 持续学习 -->
@@ -109,7 +96,7 @@ const totalNotes = (notesData as any).stats?.totalNotes ?? stats.totalNotes;
       <h2 class="text-2xl font-bold text-surface-800 dark:text-surface-200 mb-4">持续学习</h2>
       <div class="glass rounded-lg p-6">
         <div class="flex items-baseline gap-3 mb-3">
-          <span class="text-4xl font-bold text-surface-900 dark:text-white">{totalNotes}</span>
+          <span class="text-4xl font-bold text-surface-900 dark:text-white">{notesCount}</span>
           <span class="text-surface-500 dark:text-surface-400">篇结构化学习笔记</span>
         </div>
         <p class="text-surface-500 dark:text-surface-400 text-sm mb-4">
@@ -135,6 +122,22 @@ const totalNotes = (notesData as any).stats?.totalNotes ?? stats.totalNotes;
     <section>
       <h2 class="text-2xl font-bold text-surface-800 dark:text-surface-200 mb-4">联系方式</h2>
       <div class="flex flex-wrap gap-4">
+        <a
+          href={profile.contact.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 glass rounded-lg card-hover font-medium text-sm text-surface-700 dark:text-surface-200"
+        >
+          X
+        </a>
+        <a
+          href={profile.contact.huggingface}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 glass rounded-lg card-hover font-medium text-sm text-surface-700 dark:text-surface-200"
+        >
+          Hugging Face
+        </a>
         <a
           href={profile.contact.github}
           target="_blank"

@@ -34,7 +34,6 @@ export function getStaticPaths() {
 const { skill } = Astro.props as { skill: SkillRecord };
 const title = skill.title || skill.name;
 const targets = skill.installTargets?.length ? skill.installTargets : ['cursor', 'codex', 'claude'];
-const repoUrl = 'https://github.com/yupeng0512/cursor-skills.git';
 ---
 
 <BaseLayout
@@ -73,17 +72,11 @@ const repoUrl = 'https://github.com/yupeng0512/cursor-skills.git';
 
     <div class="grid gap-5 lg:grid-cols-[1fr_0.8fr]">
       <section class="glass min-w-0 rounded-lg p-5">
-        <h2 class="text-lg font-bold text-surface-900 dark:text-white mb-4">Agent 安装命令</h2>
+        <h2 class="text-lg font-bold text-surface-900 dark:text-white mb-4">适用环境</h2>
         <p class="mb-4 text-sm text-surface-500 dark:text-surface-400">
-          先 dry-run 再安装；仓库需已公开，或 Agent 需具备访问权限。
+          这个 Skill 面向下列 Agent。源仓库未公开，页面不提供安装命令。
         </p>
-        <pre class="max-w-full overflow-x-auto whitespace-pre rounded-lg bg-surface-900 text-surface-50 p-4 text-xs"><code>{`git clone ${repoUrl} ~/.skillhub/yupeng-cursor-skills
-cd ~/.skillhub/yupeng-cursor-skills
-./install.sh --target codex --skill ${skill.name} --dry-run
-./install.sh --target codex --skill ${skill.name}
-~/.local/bin/skillhub-yupeng doctor --target codex --json`}</code></pre>
-
-        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <div class="grid gap-3 sm:grid-cols-3">
           {targets.map(target => (
             <div class="rounded-lg border border-surface-200 dark:border-surface-700 p-3">
               <div class="text-sm font-semibold text-surface-900 dark:text-white">{target}</div>

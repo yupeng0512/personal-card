@@ -65,13 +65,27 @@ const data = notesData as {
   source?: NotesSource;
 };
 
+const EXCLUDED_NOTE_SLUGS = new Set([
+  'ai-native-ad-frontend-spec-skill-conductor-pipeline',
+  'rock-kingdom-world-ai-efficiency-knowledge-tools-eval',
+  'vibeflow-governed-ai-rd-harness',
+  'agent-skill-eval-tperf-practice',
+  'agentic-rag-grpo-training-with-verl',
+  'multi-agent-reconciliation-harness-cross-validation',
+]);
+
 const IMAGE_PATH_PATTERN = /\.(avif|gif|jpe?g|png|svg|webp)$/i;
-const notes = data.notes || [];
+const notes = (data.notes || []).map(note => ({
+  ...note,
+  title: sanitizePublicNoteText(note.title),
+  summary: sanitizePublicNoteText(note.summary || ''),
+  content: note.content ? sanitizePublicNoteText(note.content) : note.content,
+}));
 const notePathToSlug = new Map(notes.map(note => [normalizeRepoPath(note.path), note.slug]));
 const notePathToNote = new Map(notes.map(note => [normalizeRepoPath(note.path), note]));
 
 export function getAllNotes(): Note[] {
-  return notes;
+  return notes.filter(note => !EXCLUDED_NOTE_SLUGS.has(note.slug));
 }
 
 export function getNotesSource(): NotesSource {
@@ -98,9 +112,49 @@ export function getNoteUrl(note: Note): string {
   return `/blog/${note.slug}`;
 }
 
-export function getNoteSourceUrl(note: Note): string {
-  const source = getNotesSource();
-  return `https://github.com/${source.repository}/blob/${source.commit}/${note.path}`;
+export function sanitizePublicNoteText(value: string): string {
+  let text = value;
+  text = text.replace(
+    /\[[^\]]+\]\(([^)]+)\)/g,
+    (full, href: string) => ([...EXCLUDED_NOTE_SLUGS].some(slug => href.includes(slug)) ? '（内部案例已省略）' : full),
+  );
+  text = text.replace(
+    /https?:\/\/github\.com\/yupeng0512\/learning-notes\/blob\/[^/\s)"']+\/([^\s)"']+)/g,
+    '/$1',
+  );
+  text = text.replace(/\/Users\/yupeng\/learning-notes\//g, '/');
+  text = text.replace(/\/Users\//g, '~/');
+  text = text.replace(/\[([^\]]+)\]\((?:\/data)?\/home\/archerpyu\/[^)]+\)/g, '$1');
+  text = text.replace(/\/data\/home\/archerpyu\b/g, '~');
+  text = text.replace(/\/home\/archerpyu\b/g, '~');
+  text = text.replace(/\/data\/workspace\//g, '~/');
+  text = text.replace(/https?:\/\/github\.com\/yupeng0512\/learning-notes\S*/g, '');
+  text = text.replace(/https?:\/\/github\.com\/yupeng0512\/cursor-skills\S*/g, '');
+  text = text.replace(/yupeng0512\/learning-notes/g, '');
+  text = text.replace(/yupeng0512\/cursor-skills/g, '');
+  text = text.replace(/\blearning-notes\b/g, '笔记库');
+  text = text.replace(/https?:\/\/memos\.memtensor\.cn\S*/g, '（接口地址已省略）');
+  text = text.replace(/https?:\/\/github\.com\/MemTensor\/(?!MemT-1\.0(?:[/?#]|\b))\S*/g, '（仓库地址已省略）');
+  text = text.replace(/\[([^\]]+)\]\(https?:\/\/(?!open\.|www\.)[a-z0-9]{6,}\.feishu\.cn[^)]*\)/g, '（飞书文档链接已省略）');
+  text = text.replace(/https?:\/\/(?!open\.|www\.)[a-z0-9]{6,}\.feishu\.cn\S*/g, '（飞书文档链接已省略）');
+  text = text.replace(/\[([^\]]+)\]\(https?:\/\/km\.woa\.com[^)]*\)/g, '（内部链接已省略）');
+  text = text.replace(/https?:\/\/km\.woa\.com\S*/g, '（内部链接已省略）');
+  text = text.replace(/内部技术分享（腾讯太极-大模型平台）/g, '内部材料（来源已省略）');
+  text = text.replace(/内部技术分享文章（[^）\n]*）/g, '内部材料（来源已省略）');
+  text = text.replace(/原文：内部技术分享(?!（)/g, '原文：内部材料（来源已省略）');
+  text = text.replace(/没有访问内部 Knot 页面和工蜂仓库/g, '没有访问内部代码托管');
+  text = text.replace(/工蜂/g, '内部代码托管');
+  text = text.replace(/太极平台/g, '内部训练平台');
+  text = text.replace(/ops-dashboard/g, '运维面板');
+  text = text.replace(/trading-system/g, '交易系统');
+  text = text.replace(/trade-radar/g, '交易雷达');
+  text = text.replace(/正常日志保留 7 天，错误日志保留 90 天/g, '按日志级别设置不同保留期');
+  text = text.replace(/成功交易记录保留 30 天，异常交易保留 180 天/g, '按结果类型设置不同保留期');
+  text = text.replace(/洛克王国/g, '该内部案例');
+  text = text.replace(/百度 iCafe/g, '企业 Issue 系统');
+  text = text.replace(/\biCafe\b/g, '企业 Issue 系统');
+  text = text.replace(/、Knot、/g, '、');
+  return text;
 }
 
 export function getRenderableNoteContent(note: Note): string {
@@ -132,6 +186,7 @@ export function resolveNoteHref(currentNote: Note, href: string): string {
   if (!repoPath) return href;
 
   const slug = notePathToSlug.get(repoPath);
+  if (slug && EXCLUDED_NOTE_SLUGS.has(slug)) return '/blog';
   return slug ? `/blog/${slug}${suffix}` : href;
 }
 
@@ -212,6 +267,7 @@ function extractGithubLearningNotesPath(href: string): string | null {
 function hrefForRepoPath(repoPathWithSuffix: string, fallback: string): string {
   const [repoPath, suffix = ''] = splitHrefSuffix(repoPathWithSuffix);
   const slug = notePathToSlug.get(normalizeRepoPath(repoPath));
+  if (slug && EXCLUDED_NOTE_SLUGS.has(slug)) return '/blog';
   return slug ? `/blog/${slug}${suffix}` : fallback;
 }
 

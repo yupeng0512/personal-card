@@ -14,6 +14,7 @@ export interface PortfolioProject {
   dependencies?: Record<string, string>;
   featured?: boolean;
   featuredOrder?: number;
+  hidden?: boolean;
   highlights?: string[];
   valueStory?: {
     problem: string;
@@ -40,6 +41,7 @@ function normalizeProject(project: Partial<PortfolioProject> & { slug: string })
     dependencies: project.dependencies || {},
     featured: project.featured || false,
     featuredOrder: project.featuredOrder,
+    hidden: project.hidden === true,
     highlights: project.highlights || [],
     valueStory: project.valueStory,
   };
@@ -56,7 +58,7 @@ export function getAllProjects(): PortfolioProject[] {
     .filter(project => !workspaceSlugs.has(project.slug))
     .map(project => normalizeProject(project));
 
-  return [...workspaceProjects, ...overrideOnly].sort((a, b) => {
+  return [...workspaceProjects, ...overrideOnly].filter(project => !project.hidden).sort((a, b) => {
     if (a.featured && b.featured) {
       return (a.featuredOrder || 999) - (b.featuredOrder || 999);
     }
