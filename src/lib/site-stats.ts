@@ -1,5 +1,5 @@
-import notesData from '../data/notes-data.json';
 import workspaceData from '../data/workspace-data.json';
+import { getAllNotes } from './notes';
 import { getAllProjects } from './projects';
 
 export interface SiteStats {
@@ -9,14 +9,9 @@ export interface SiteStats {
   skillsCount: number;
 }
 
-const notesRecord = notesData as {
-  stats?: { totalNotes?: number };
-  notes?: unknown[];
-};
-
 export function getSiteStats(): SiteStats {
   const projects = getAllProjects();
-  const notesCount = notesRecord.stats?.totalNotes ?? notesRecord.notes?.length ?? 0;
+  const notesCount = getAllNotes().length;
   const skillsCount = Array.isArray(workspaceData.skills) ? workspaceData.skills.length : 0;
   return {
     projectCount: projects.length,
