@@ -6,7 +6,6 @@ import {
   formatNoteDate,
   getAllNotes,
   getCategoryLabel,
-  getNoteSourceUrl,
   getNoteUrl,
   getRenderableNoteContent,
   getSubcategoryLabel,
@@ -100,18 +99,8 @@ const headings = ((rendered?.metadata?.headings || []) as MarkdownHeading[])
       )}
 
       <footer class="mt-12 border-t border-surface-200 pt-6 dark:border-surface-800">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <a
-            href={getNoteSourceUrl(note)}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-primary-600 hover:bg-primary-50 hover:text-primary-700 dark:text-primary-400 dark:hover:bg-surface-900"
-          >
-            查看 Markdown 源文件
-          </a>
-          <div class="text-sm text-surface-400 dark:text-surface-500">
-            {formatNoteDate(note.date)}
-          </div>
+        <div class="text-sm text-surface-400 dark:text-surface-500">
+          {formatNoteDate(note.date)}
         </div>
 
         <nav class="mt-8 grid gap-3 sm:grid-cols-2">

@@ -29,6 +29,7 @@
     },
     {
       "slug": "infohunter-client",
+      "hidden": true,
       "name": "InfoHunter Client",
       "description": "InfoHunter 双端客户端 Monorepo，包含 React Native + Expo 移动端和 React + Vite Web 管理端。",
       "category": "info-monitoring",
@@ -37,6 +38,7 @@
     },
     {
       "slug": "TrendRadar",
+      "hidden": true,
       "name": "TrendRadar",
       "description": "全网热点聚合与智能推送系统 v6.0，支持 11+ 平台热点监控、AI 分析和多渠道推送。",
       "category": "info-monitoring",
@@ -52,6 +54,7 @@
     },
     {
       "slug": "truthsocial-trump-monitor",
+      "hidden": true,
       "name": "TruthSocial Monitor",
       "description": "Trump Truth Social 监控系统，AI 驱动的宏观分析与投资洞察，支持实时推送、日报和周报。",
       "category": "info-monitoring",
@@ -86,6 +89,8 @@
       "description": "数字分身记忆系统，基于 Graphiti 知识图谱的智能记忆管理平台。",
       "category": "knowledge",
       "status": "production",
+      "featured": true,
+      "featuredOrder": 5,
       "techStack": ["Python", "Graphiti", "Neo4j", "PostgreSQL", "Docker"],
       "highlights": ["基于 Graphiti 知识图谱", "时序实体关系自动提取", "Joplin 笔记集成"]
     },
@@ -118,11 +123,12 @@
       "valueStory": {
         "problem": "GitHub 仓库列表无法解释项目之间的关系，也难以呈现个人工程方法论。",
         "solution": "把项目、Agent、笔记和工程资产结构化成可浏览的个人主页。",
-        "result": "让公开作品从零散仓库变成完整的候选人展示面。"
+        "result": "让公开作品从零散仓库变成可以按主线阅读的个人主页。"
       }
     },
     {
       "slug": "agentstudio-study",
+      "hidden": true,
       "name": "AgentStudio",
       "description": "本地 AI Agent 工作平台，基于 Claude Agent SDK，包含 React 前端和 Node.js 后端。",
       "category": "ai-agent",
@@ -131,6 +137,7 @@
     },
     {
       "slug": "next-ai-draw-io",
+      "hidden": true,
       "name": "Next AI Draw.io",
       "description": "AI 驱动的图表创建工具，集成 draw.io 编辑器，支持多 AI 提供商和 MCP Server。",
       "category": "tooling",
@@ -140,6 +147,7 @@
     },
     {
       "slug": "mcp_excalidraw",
+      "hidden": true,
       "name": "MCP Excalidraw",
       "description": "AI 驱动的实时图表绘制系统，通过 MCP 协议让 AI 直接操作 Excalidraw。",
       "category": "tooling",
@@ -149,6 +157,7 @@
     },
     {
       "slug": "pinme-mcp",
+      "hidden": true,
       "name": "PinMe MCP",
       "description": "通过 AI Agent 将静态文件部署到 IPFS 的 MCP 服务。",
       "category": "tooling",
@@ -158,6 +167,7 @@
     },
     {
       "slug": "Quantify-Binance-Test",
+      "hidden": true,
       "name": "Quantify Trading",
       "description": "量化交易测试项目，基于 Binance 交易所 API。",
       "category": "trading",
@@ -166,6 +176,7 @@
     },
     {
       "slug": "trading-learning",
+      "hidden": true,
       "name": "Trading Learning",
       "description": "量化交易学习项目，包含策略研究和回测代码。",
       "category": "trading",
@@ -174,6 +185,7 @@
     },
     {
       "slug": "qinyuanqiao-miniprogram",
+      "hidden": true,
       "name": "亲缘桥小程序",
       "description": "面向中老年父母群体的相亲微信小程序，支持双角色账号、智能推荐和微信支付。",
       "category": "product",
@@ -182,6 +194,7 @@
     },
     {
       "slug": "fantasy-shooter",
+      "hidden": true,
       "name": "Fantasy Shooter",
       "description": "基于 Phaser 游戏引擎的幻想射击游戏。",
       "category": "game",
@@ -190,6 +203,7 @@
     },
     {
       "slug": "saas-landing",
+      "hidden": true,
       "name": "SaaS Landing Page",
       "description": "现代 SaaS 落地页模板，包含完整的产品展示组件。",
       "category": "tooling",
@@ -198,6 +212,7 @@
     },
     {
       "slug": "slidev-remotion-lab",
+      "hidden": true,
       "name": "Slidev + Remotion Lab",
       "description": "用代码写 PPT 和视频的实验室，Slidev 做演示文稿 + Remotion 做编程视频。",
       "category": "tooling",
@@ -206,6 +221,7 @@
     },
     {
       "slug": "mcp-gateway",
+      "hidden": true,
       "name": "MCP Gateway",
       "description": "MCP 网关服务，统一管理多个 MCP Server 的路由和认证。",
       "category": "tooling",
@@ -215,6 +231,7 @@
     },
     {
       "slug": "agents",
+      "hidden": true,
       "name": "Agent Prompts Library",
       "description": "22 个 AI Agent 提示词和资源库，覆盖代码审查、市场分析、OKR 管理等多个场景。",
       "category": "ai-agent",
@@ -223,6 +240,7 @@
     },
     {
       "slug": "alpha-radar",
+      "hidden": true,
       "name": "AlphaRadar",
       "description": "Multi-Agent 投研系统，通过宏观指标、基本面、情绪面、技术面四维分析，生成带置信度评分的投资洞察。",
       "category": "trading",
@@ -253,11 +271,12 @@
     },
     {
       "slug": "ai-video-matrix",
+      "hidden": true,
       "name": "AI Video Matrix",
       "description": "AI 视频矩阵运营自动化管线，覆盖内容规划、视频生成、素材变体、队列调度和多账号发布。",
       "category": "tooling",
       "status": "production",
-      "featured": true,
+      "featured": false,
       "featuredOrder": 5,
       "techStack": ["Python", "Redis", "PostgreSQL", "FFmpeg", "Playwright", "Docker"],
       "highlights": ["n8n 编排到发布 Worker 的异步管线", "FFmpeg 素材变体与多账号任务路由", "Redis Queue + 状态库管理发布任务"],
@@ -269,6 +288,7 @@
     },
     {
       "slug": "voice-agui-client",
+      "hidden": true,
       "name": "Voice-AGUI",
       "description": "多 Agent 语音协作会议室原型，通过语音播报和实时通信探索多个 AI Agent 的协作方式。",
       "category": "ai-agent",
@@ -283,6 +303,7 @@
     },
     {
       "slug": "cursor-skills",
+      "hidden": true,
       "name": "Cursor Skills",
       "description": "个人 Cursor Agent Skills 集合，涵盖文章精读、项目复盘、分享写作等 14+ 个 AI 工作流技能。",
       "category": "ai-agent",
@@ -291,6 +312,7 @@
     },
     {
       "slug": "ai-agents-prompts",
+      "hidden": true,
       "name": "AI Agents Prompts",
       "description": "专业领域 AI Agent 提示词模板集合，覆盖代码审查、市场分析、投研报告等场景。",
       "category": "ai-agent",
@@ -299,6 +321,7 @@
     },
     {
       "slug": "stagehand-lab",
+      "hidden": true,
       "name": "Stagehand Lab",
       "description": "基于 Stagehand 的浏览器自动化实验，探索 AI 驱动的 Web 自动化最佳实践。",
       "category": "tooling",
@@ -307,6 +330,7 @@
     },
     {
       "slug": "openclaw-playbook",
+      "hidden": true,
       "name": "OpenClaw Playbook",
       "description": "OpenClaw AI Agent 框架高价值使用场景与商业化落地方案手册，基于社区讨论和 Skill 生态调研，覆盖 12 大场景分类与优先级矩阵。",
       "category": "ai-agent",
@@ -321,6 +345,7 @@
     },
     {
       "slug": "ai-landing-research",
+      "hidden": true,
       "name": "AI Landing Research",
       "description": "AI 商业化落地垂直领域调研库，持续追踪客服、销售、视频生成、短剧等方向，输出标准化八段式调研报告。",
       "category": "knowledge",
@@ -335,6 +360,7 @@
     },
     {
       "slug": "ops-dashboard",
+      "hidden": true,
       "name": "Ops Dashboard",
       "description": "轻量级统一运维告警面板，收敛所有 Docker 项目中需要人工介入的事件。Push 优先 + Pull 兜底架构。",
       "category": "tooling",
@@ -349,12 +375,45 @@
     },
     {
       "slug": "archerpyu-pages-mcp",
+      "hidden": true,
       "name": "Pages MCP",
       "description": "自托管 MCP 方案，让 AI 助手直接部署和管理静态网站，开箱即用。",
       "category": "tooling",
       "status": "production",
       "techStack": ["Node.js", "MCP SDK", "Express.js"],
       "hasMCP": true
+    },
+    {
+      "slug": "follow-builders-intel",
+      "hidden": true
+    },
+    {
+      "slug": "learning-notes",
+      "hidden": true
+    },
+    {
+      "slug": "market-radar-automation",
+      "hidden": true
+    },
+    {
+      "slug": "pine-quant-lab",
+      "hidden": true
+    },
+    {
+      "slug": "trade-radar",
+      "hidden": true
+    },
+    {
+      "slug": "trading-system",
+      "hidden": true
+    },
+    {
+      "slug": "wechat-moments-ops",
+      "hidden": true
+    },
+    {
+      "slug": "yinglit-ev",
+      "hidden": true
     }
   ],
   "categories": {

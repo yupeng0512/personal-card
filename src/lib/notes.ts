@@ -66,7 +66,12 @@ const data = notesData as {
 };
 
 const IMAGE_PATH_PATTERN = /\.(avif|gif|jpe?g|png|svg|webp)$/i;
-const notes = data.notes || [];
+const notes = (data.notes || []).map(note => ({
+  ...note,
+  title: sanitizePublicNoteText(note.title),
+  summary: sanitizePublicNoteText(note.summary || ''),
+  content: note.content ? sanitizePublicNoteText(note.content) : note.content,
+}));
 const notePathToSlug = new Map(notes.map(note => [normalizeRepoPath(note.path), note.slug]));
 const notePathToNote = new Map(notes.map(note => [normalizeRepoPath(note.path), note]));
 
@@ -98,9 +103,29 @@ export function getNoteUrl(note: Note): string {
   return `/blog/${note.slug}`;
 }
 
-export function getNoteSourceUrl(note: Note): string {
-  const source = getNotesSource();
-  return `https://github.com/${source.repository}/blob/${source.commit}/${note.path}`;
+export function sanitizePublicNoteText(value: string): string {
+  let text = value;
+  text = text.replace(
+    /https?:\/\/github\.com\/yupeng0512\/learning-notes\/blob\/[^/\s)"']+\/([^\s)"']+)/g,
+    '/$1',
+  );
+  text = text.replace(/\/Users\/yupeng\/learning-notes\//g, '/');
+  text = text.replace(/\/Users\/yupeng\b/g, '~');
+  text = text.replace(/\[([^\]]+)\]\((?:\/data)?\/home\/archerpyu\/[^)]+\)/g, '$1');
+  text = text.replace(/\/data\/home\/archerpyu\b/g, '~');
+  text = text.replace(/\/home\/archerpyu\b/g, '~');
+  text = text.replace(/https?:\/\/github\.com\/yupeng0512\/learning-notes\S*/g, '');
+  text = text.replace(/https?:\/\/github\.com\/yupeng0512\/cursor-skills\S*/g, '');
+  text = text.replace(/yupeng0512\/learning-notes/g, '');
+  text = text.replace(/yupeng0512\/cursor-skills/g, '');
+  text = text.replace(/\[([^\]]+)\]\(https?:\/\/km\.woa\.com[^)]*\)/g, '$1（内部链接已省略）');
+  text = text.replace(/https?:\/\/km\.woa\.com\S*/g, '（内部链接已省略）');
+  text = text.replace(/内部技术分享（腾讯太极-大模型平台）/g, '内部材料（来源已省略）');
+  text = text.replace(/内部技术分享文章（[^）\n]*）/g, '内部材料（来源已省略）');
+  text = text.replace(/原文：内部技术分享(?!（)/g, '原文：内部材料（来源已省略）');
+  text = text.replace(/没有访问内部 Knot 页面和工蜂仓库/g, '没有访问内部代码托管');
+  text = text.replace(/太极平台/g, '内部训练平台');
+  return text;
 }
 
 export function getRenderableNoteContent(note: Note): string {

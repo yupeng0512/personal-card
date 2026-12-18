@@ -5,9 +5,17 @@ const currentYear = new Date().getFullYear();
 <footer class="border-t border-surface-200 dark:border-surface-800 mt-24">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-surface-500 dark:text-surface-400">
-        &copy; {currentYear} Peng Yu（于鹏）. Built with Astro + React Islands.
-      </p>
+      <div class="flex flex-col items-center gap-2 sm:items-start">
+        <p class="text-sm text-surface-500 dark:text-surface-400">
+          &copy; {currentYear} Peng Yu（于鹏）. Built with Astro + React Islands.
+        </p>
+        <a
+          href="/legacy-blog.html"
+          class="inline-flex h-11 items-center text-xs text-surface-400 transition-colors hover:text-surface-600 dark:text-surface-500 dark:hover:text-surface-300"
+        >
+          历史归档 / 旧博客
+        </a>
+      </div>
       <div class="flex items-center gap-4">
         <a
           href="https://x.com/ypng286142"

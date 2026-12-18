@@ -1,9 +1,9 @@
 ---
-import overrides from '../data/overrides.json';
+import { getFeaturedProjects } from '../lib/projects';
 
-const valueProjects = overrides.projects
-  .filter((p: any) => p.valueStory && p.featured)
-  .sort((a: any, b: any) => (a.featuredOrder || 999) - (b.featuredOrder || 999));
+const valueProjects = getFeaturedProjects()
+  .filter(project => project.valueStory)
+  .sort((a, b) => (a.featuredOrder || 999) - (b.featuredOrder || 999));
 ---
 
 <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">

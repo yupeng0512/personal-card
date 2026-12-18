@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteCounts from '../../components/SiteCounts.astro';
 import {
   formatNoteDate,
   getAllNotes,
@@ -8,8 +9,10 @@ import {
   getSubcategoryLabel,
   type Note,
 } from '../../lib/notes';
+import { getSiteStats } from '../../lib/site-stats';
 
 const notes = getAllNotes();
+const { notesCount } = getSiteStats();
 
 const notesByYear: Record<string, Note[]> = {};
 for (const note of notes) {
@@ -30,9 +33,10 @@ const uniqueCategories = [...new Set(notes.map(n => n.category))];
       <h1 class="text-4xl font-bold mb-3">
         <span class="gradient-text">学习笔记</span>
       </h1>
-      <p class="text-surface-500 dark:text-surface-400">
-        {notes.length} 篇 · {uniqueCategories.length} 个主题 · 苏格拉底式精读
-      </p>
+      <div class="space-y-2 text-surface-500 dark:text-surface-400">
+        <SiteCounts />
+        <p>{notesCount} 篇 · {uniqueCategories.length} 个主题 · 苏格拉底式精读</p>
+      </div>
     </header>
 
     <!-- Notes by Year -->

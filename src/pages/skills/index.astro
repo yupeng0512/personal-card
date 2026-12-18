@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteCounts from '../../components/SiteCounts.astro';
 import SkillExplorer from '../../islands/SkillExplorer.tsx';
 import workspaceData from '../../data/workspace-data.json';
+import { getSiteStats } from '../../lib/site-stats';
 
 type SkillRecord = {
   name: string;
@@ -21,6 +23,7 @@ type SkillRecord = {
 };
 
 const skills = (workspaceData.skills as SkillRecord[]).slice().sort((a, b) => a.name.localeCompare(b.name));
+const { skillsCount } = getSiteStats();
 const categoryLabels: Record<string, string> = {
   engineering: '工程研发',
   'product-design': '产品与设计',
@@ -39,23 +42,26 @@ const optimizedCount = skills.filter(skill => ['excellent', 'good'].includes(ski
 
 <BaseLayout
   title="Agent Skill Hub - Peng Yu（于鹏）"
-  description="于鹏的 Agent Skill Hub：可视化展示、CLI 安装、跨 Cursor/Codex/Claude 迁移的可复用 Skill 集合。"
+  description="于鹏的 Agent Skill Hub：可检索的公开 Skill 目录。"
 >
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
     <div class="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
       <div>
         <p class="text-sm font-semibold text-primary-600 dark:text-primary-400 mb-3">Agent Skill Hub</p>
         <h1 class="text-4xl sm:text-5xl font-bold text-surface-900 dark:text-white mb-4">
-          可安装、可迁移、可贡献的 Agent Skill 集合
+          可检索的 Agent Skill 目录
         </h1>
         <p class="text-lg text-surface-500 dark:text-surface-400 max-w-3xl">
-          从个人 Skill authoring repo 生成 public-safe registry，把常用研发、设计、内容、投研和自动化工作流整理成 Agent 能直接检索和安装的能力目录。
+          这里只展示已经整理进主页的公开 Skill。安装命令依赖的仓库未公开，所以页面不再提供 clone 命令。
         </p>
+        <div class="mt-4">
+          <SiteCounts />
+        </div>
       </div>
 
       <div class="grid grid-cols-3 gap-3">
         <div class="glass rounded-lg p-4">
-          <div class="text-2xl font-bold text-surface-900 dark:text-white">{skills.length}</div>
+          <div class="text-2xl font-bold text-surface-900 dark:text-white">{skillsCount}</div>
           <div class="text-xs text-surface-500 dark:text-surface-400 mt-1">Public Skills</div>
         </div>
         <div class="glass rounded-lg p-4">
@@ -69,19 +75,7 @@ const optimizedCount = skills.filter(skill => ['excellent', 'good'].includes(ski
       </div>
     </div>
 
-    <div class="mt-10 grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
-      <div class="glass min-w-0 rounded-lg p-5">
-        <h2 class="text-lg font-bold text-surface-900 dark:text-white mb-3">Agent 安装入口</h2>
-        <p class="text-sm text-surface-500 dark:text-surface-400 mb-4">
-          CLI 输出面向 Agent 设计，支持 `--json`、`--dry-run`、安装状态诊断和幂等同步。当前命令要求仓库已公开或 Agent 具备仓库访问权限。
-        </p>
-        <pre class="max-w-full overflow-x-auto whitespace-pre rounded-lg bg-surface-900 text-surface-50 p-4 text-xs"><code>git clone https://github.com/yupeng0512/cursor-skills.git ~/.skillhub/yupeng-cursor-skills
-cd ~/.skillhub/yupeng-cursor-skills
-./install.sh --target codex --dry-run
-./install.sh --target codex
-~/.local/bin/skillhub-yupeng doctor --target codex --json</code></pre>
-      </div>
-
+    <div class="mt-10">
       <div class="glass min-w-0 rounded-lg p-5">
         <h2 class="text-lg font-bold text-surface-900 dark:text-white mb-3">能力边界</h2>
         <div class="grid gap-3 sm:grid-cols-3">

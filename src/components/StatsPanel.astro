@@ -1,33 +1,13 @@
 ---
-import workspaceData from '../data/workspace-data.json';
-import { getAllProjects, getFeaturedProjects } from '../lib/projects';
+import { getSiteStats } from '../lib/site-stats';
 
-const { stats } = workspaceData;
-const totalProjects = getAllProjects().length;
-const featuredProjects = getFeaturedProjects().length;
-const aiWorkflows = stats.totalAgents + stats.totalSkills;
+const { projectCount, productionCount, notesCount, skillsCount } = getSiteStats();
 
 const statItems = [
-  {
-    label: '精选证据项目',
-    value: featuredProjects,
-    detail: `从 ${totalProjects} 个公开项目中收敛主线`,
-  },
-  {
-    label: 'AI 工作流资产',
-    value: aiWorkflows,
-    detail: 'Skills / Rules / Agents 可复用沉淀',
-  },
-  {
-    label: '工程知识库',
-    value: stats.totalExperienceArchives,
-    detail: `${stats.totalPatterns} 个 Pattern 与项目复盘`,
-  },
-  {
-    label: '运行中系统',
-    value: '3+',
-    detail: 'GitHub Sentinel / InfoHunter / AI Video Matrix',
-  },
+  { label: '公开项目', value: projectCount, detail: '当前主页保留的公开工程' },
+  { label: '可运行项目', value: productionCount, detail: '具备可运行或可部署形态' },
+  { label: '学习笔记', value: notesCount, detail: '按时间归档的公开笔记' },
+  { label: 'Skills', value: skillsCount, detail: '可检索的 Agent Skill 目录' },
 ];
 ---
 
